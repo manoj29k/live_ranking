@@ -1,0 +1,103 @@
+:root {
+    --dark-blue: #081a2e;
+    --header-blue: #1c3d63;
+    --highlight-blue: #3065a0;
+    --text-color: #ffffff;
+    --rank1-color: #17e8c3; /* Light cyan/teal for Rank #1 */
+    --alive-filled: #f52d59; /* Red for one 'ALIVE' block in the image */
+    --alive-empty: #333333; /* Darker gray for empty 'ALIVE' blocks */
+    --alive-full: #0a0a0a; /* Dark background for 'ALIVE' container */
+}
+
+body {
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+}
+
+.ranking-container {
+    width: 350px; /* Adjust size as needed */
+    background-color: var(--dark-blue);
+    border: 2px solid var(--header-blue);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    color: var(--text-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.ranking-header {
+    background-color: var(--header-blue);
+    text-align: center;
+    padding: 10px 0;
+    font-size: 1.2em;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+}
+
+/* Table Header */
+#ranking-table thead th {
+    background-color: var(--header-blue);
+    padding: 8px 5px;
+    text-align: left;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+#ranking-table thead th:first-child { width: 10%; } /* RANK */
+#ranking-table thead th:nth-child(2) { width: 35%; } /* TEAM */
+#ranking-table thead th:nth-child(3) { width: 15%; text-align: center; } /* PTS */
+#ranking-table thead th:nth-child(4) { width: 25%; text-align: center; } /* ALIVE */
+#ranking-table thead th:last-child { width: 15%; text-align: center; } /* ELIMS */
+
+
+/* Table Body Rows */
+#ranking-table tbody td {
+    padding: 7px 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Specific Column Alignment */
+#ranking-table tbody td:nth-child(3),
+#ranking-table tbody td:last-child {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Rank 1 Highlight */
+.rank-1-row {
+    color: var(--rank1-color);
+}
+.rank-1-row td:first-child {
+    font-weight: bold;
+}
+
+/* Highlighted Rows (Rank #3 in the image) */
+.highlight-row {
+    background-color: var(--highlight-blue);
+}
+
+/* ALIVE Status Styling */
+.alive-status {
+    display: inline-flex;
+    gap: 2px;
+    background-color: var(--alive-full);
+    padding: 2px;
+    border-radius: 2px;
+}
+
+.alive-block {
+    width: 15px; /* Size of each block */
+    height: 10px;
+    background-color: var(--alive-empty);
+}
+
+.alive-block.filled {
+    background-color: var(--alive-filled);
+}
